@@ -36,8 +36,8 @@ jobs:
         run: npm ci
 
       - name: Build
-        # Dynamically inject the repository name as the Vite base path for GitHub Pages subfolder support
-        run: npm run build -- --base=/${{ github.event.repository.name }}/
+        # Use relative base path to ensure assets load correctly regardless of repo name
+        run: npm run build -- --base=./
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
